@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: pdf-data-service
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:h2:mem:pdfbatch;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false
+
+server:
+  port: 8081
+
+logging:
+  level:
+    com.pdf.data: INFO
+
+pdf:
+  job-name: contactPdfJob
+  input-resource: classpath:input/contacts_input_data.csv
+  output-directory: ${PDF_OUTPUT_DIR:src/main/resources/output}
+  batch-size: 100
+  io-buffer-size: 65536
+  log-interval: 5000
+  max-records: 500000
+  output-file-prefix: contacts
+  temp-file-suffix: .pdf.part
+  output-file-extension: .pdf
+  timestamp-pattern: yyyyMMdd_HHmmss
+  document-title: Contacts Report
+  footer-template: "Total records: {count}"
+  page-size: A4_ROTATE
+  margin-left: 36
+  margin-right: 36
+  margin-top: 54
+  margin-bottom: 36
+  font-family: HELVETICA
+  title-font-family: HELVETICA_BOLD
+  header-font-family: HELVETICA_BOLD
+  title-font-size: 16
+  header-font-size: 10
+  body-font-size: 9
+  header-cell-padding: 6
+  body-cell-padding: 4
+  title-spacing-after: 16
+  footer-spacing-before: 12
+  compression-level: 9
+  full-compression: true
+  columns:
+    - field: id
+      header: ID
+      width: 8
+    - field: name
+      header: Name
+      width: 30
+    - field: email
+      header: Email
+      width: 37
+    - field: phone
+      header: Phone
+      width: 25
